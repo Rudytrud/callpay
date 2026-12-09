@@ -19,7 +19,7 @@ This repository holds the website, the public dashboard and the reward engine.
 | `src/engine` | Reward engine core. Pure TypeScript, no I/O: rounds, eligibility, lamport maths, the idempotent round runner |
 | `worker` | The long-running process: Solana and Pump adapters, Postgres store |
 | `db/migrations` | SQL schema |
-| `tests` | 58 automated tests, including the store against a real (embedded) Postgres |
+| `tests` | 57 automated tests, including the store against a real (embedded) Postgres |
 | `docs` | Rules, security, integrations and blockers |
 
 ## Run it locally
