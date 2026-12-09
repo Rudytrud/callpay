@@ -184,6 +184,8 @@ export interface Store {
 
   upsertCallouts(callouts: Callout[], seenAt: Date, source: string): Promise<void>;
   listCallouts(): Promise<StoredCallout[]>;
+  /** Deletes callouts not seen since `before`. Pump.fun's API terms cap caching at 24 hours. */
+  purgeCallouts(before: Date): Promise<void>;
 
   ensureRound(id: number, startsAt: Date, endsAt: Date): Promise<Round>;
   getRound(id: number): Promise<Round | null>;

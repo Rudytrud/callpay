@@ -27,6 +27,9 @@ export class MemoryStore implements Store {
       this.callouts.set(c.id, { ...c, firstSeenAt: old?.firstSeenAt ?? seenAt, lastSeenAt: seenAt });
     }
   }
+  async purgeCallouts(before: Date) {
+    for (const [id, c] of this.callouts) if (c.lastSeenAt < before) this.callouts.delete(id);
+  }
   async listCallouts() {
     return [...this.callouts.values()];
   }

@@ -34,7 +34,7 @@ async function main() {
   const deps: RunnerDeps = {
     store: new PgStore(getSql()),
     chain: new SolanaChain(connection, wallet),
-    callouts: createCalloutSource(config.PUMP_ADAPTER),
+    callouts: createCalloutSource(config.PUMP_ADAPTER, { apiKey: config.PUMP_API_KEY, maxPages: config.PUMP_API_MAX_PAGES, log }),
     holdings: new SolanaHoldings(connection, config.TOKEN_MINT),
     rules: config.rules,
     mint: config.TOKEN_MINT,

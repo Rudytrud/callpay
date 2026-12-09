@@ -78,6 +78,7 @@ export async function tick(deps: RunnerDeps, now: Date): Promise<void> {
         }
       }
       await store.upsertCallouts(current, now, deps.callouts.label);
+      await store.purgeCallouts(new Date(now.getTime() - 24 * 60 * 60 * 1000));
       await store.setState({ claimableLamports: await deps.chain.claimableLamports() });
     } catch (err) {
       if (err instanceof DataUnavailableError) {

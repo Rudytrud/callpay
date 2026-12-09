@@ -12,7 +12,10 @@ const schema = z.object({
   /** Path to a keypair file readable only by the worker user. Never commit it. */
   REWARD_WALLET_KEYPAIR_PATH: z.string().min(1),
   OPS_WALLET: z.string().optional(),
-  PUMP_ADAPTER: z.enum(['none', 'dev']).default('none'),
+  PUMP_ADAPTER: z.enum(['none', 'dev', 'pump']).default('none'),
+  /** Pump.fun Developer API key (developers.pump.fun). Worker only, never the website. */
+  PUMP_API_KEY: z.string().optional(),
+  PUMP_API_MAX_PAGES: z.coerce.number().int().min(1).max(500).default(30),
   PAYOUTS_ENABLED: bool,
   /** Mainnet payouts need this exact phrase in addition to PAYOUTS_ENABLED. */
   MAINNET_PAYOUTS_APPROVED: z.string().optional(),
@@ -45,6 +48,9 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
   const mainnet = c.SOLANA_CLUSTER === 'mainnet-beta';
   if (mainnet && c.PUMP_ADAPTER === 'dev') {
     throw new Error('PUMP_ADAPTER=dev is not allowed on mainnet-beta: development callouts must never drive real payouts.');
+  }
+  if (c.PUMP_ADAPTER === 'pump' && !c.PUMP_API_KEY) {
+    throw new Error('PUMP_ADAPTER=pump needs PUMP_API_KEY. Create one at developers.pump.fun.');
   }
   const payoutsEnabled = c.PAYOUTS_ENABLED && (!mainnet || c.MAINNET_PAYOUTS_APPROVED === MAINNET_PHRASE);
   return { ...c, rules, mainnet, payoutsEnabled };

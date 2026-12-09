@@ -6,8 +6,8 @@ for the token share its creator fees, paid in SOL every round.
 This repository holds the website, the public dashboard and the reward engine.
 
 > **Status: pre-launch.** The site and engine are built and tested, but nothing here has moved
-> real funds. Payouts are off by default, and the engine pauses until a Pump.fun callout data
-> source is connected. See [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) for exactly what is
+> real funds. Payouts are off by default. Callouts come from the official Pump.fun Developer API,
+> which needs a key in `PUMP_API_KEY`. See [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md) for exactly what is
 > verified and what is blocked.
 
 ## What is in here
@@ -19,7 +19,7 @@ This repository holds the website, the public dashboard and the reward engine.
 | `src/engine` | Reward engine core. Pure TypeScript, no I/O: rounds, eligibility, lamport maths, the idempotent round runner |
 | `worker` | The long-running process: Solana and Pump adapters, Postgres store |
 | `db/migrations` | SQL schema |
-| `tests` | 47 automated tests, including the store against a real (embedded) Postgres |
+| `tests` | 58 automated tests, including the store against a real (embedded) Postgres |
 | `docs` | Rules, security, integrations and blockers |
 
 ## Run it locally
@@ -80,7 +80,7 @@ but pointless.
 1. Devnet, `PUMP_ADAPTER=dev`, `PAYOUTS_ENABLED=false`: watch rounds close as `DRY_RUN`.
 2. Devnet, `PAYOUTS_ENABLED=true`: real devnet transfers. Kill the worker mid-round a few times
    and confirm no wallet is paid twice.
-3. Connect a real callout source (see the blocker in `docs/INTEGRATIONS.md`).
+3. Get a Pump.fun API key, set `PUMP_ADAPTER=pump`, and check the first runs against the app (see `docs/INTEGRATIONS.md`).
 4. Mainnet with `PAYOUTS_ENABLED=false` for at least a day of dry runs.
 5. Only then set `PAYOUTS_ENABLED=true` **and** `MAINNET_PAYOUTS_APPROVED=I-APPROVE-MAINNET-PAYOUTS`.
    Either one missing keeps mainnet in dry-run.

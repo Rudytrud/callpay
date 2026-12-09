@@ -202,3 +202,16 @@ describe('reward engine', () => {
     expect(store.state.pausedReason).toContain('Review hold');
   });
 });
+
+describe('callout retention', () => {
+  it('drops callouts the source has not returned for 24 hours', async () => {
+    const s = new MemoryStore();
+    const c = new FakeCallouts();
+    c.list = [{ id: 'old', wallet: 'A', views: 1n }];
+    const d: RunnerDeps = { store: s, chain: new FakeChain(), callouts: c, holdings: new FakeHoldings(), rules: RULES, mint: 'M', payoutsEnabled: false, opsWallet: null, reviewHold: false, feeReserveLamports: 0n, owner: 't' };
+    await tick(d, at(0));
+    c.list = [{ id: 'new', wallet: 'B', views: 1n }];
+    await tick(d, new Date(at(0).getTime() + 25 * 3600_000));
+    expect([...s.callouts.keys()]).toEqual(['new']);
+  });
+});

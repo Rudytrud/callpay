@@ -94,6 +94,9 @@ export class PgStore implements Store {
       await sql.query('update engine_state set data_source = $1 where id = 1', [source]);
     });
   }
+  async purgeCallouts(before: Date): Promise<void> {
+    await this.sql.query('delete from callout where last_seen_at < $1', [before]);
+  }
   async listCallouts(): Promise<StoredCallout[]> {
     const res = await this.sql.query<any>('select * from callout');
     return res.rows.map((c) => ({

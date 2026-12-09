@@ -85,6 +85,7 @@ export default async function Leaderboard({ searchParams }: { searchParams: { pa
             ))}
           </ol>
           <Pager base="/app/leaderboard" page={data.page} pages={data.pages} />
+          <p className="mt-6 text-[0.88rem] text-muted">Callout and view data from pump.fun. CallPay is not affiliated with or endorsed by Pump.fun.</p>
         </>
       )}
     </section>
