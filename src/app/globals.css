@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy: #07121e;
+  --charcoal: #0b1520;
+  --green: #49ff35;
+  --white: #f5f7fa;
+  --muted: #a8b4c2;
+  --line: rgba(168, 180, 194, 0.16);
+  color-scheme: dark;
+}
+
+html {
+  background: var(--navy);
+  scrollbar-color: #223244 var(--navy);
+  scrollbar-width: thin;
+}
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection {
+  background: var(--green);
+  color: var(--navy);
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: #223244; border-radius: 8px; border: 2px solid var(--navy); }
+::-webkit-scrollbar-thumb:hover { background: #2f445a; }
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+input, textarea { caret-color: var(--green); }
+a { text-underline-offset: 0.22em; }
+h1, h2, h3 { text-wrap: balance; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[0.98rem] font-medium transition-[background-color,border-color,transform,box-shadow] duration-200 ease-out;
+  }
+  .btn-primary {
+    @apply bg-green text-navy;
+    box-shadow: 0 6px 24px -10px rgba(73, 255, 53, 0.55);
+  }
+  .btn-primary:hover { background: #6bff5a; transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-ghost {
+    @apply border border-white/25 bg-navy/30 text-white;
+  }
+  .btn-ghost:hover { border-color: rgba(245, 247, 250, 0.6); background: rgba(7, 18, 30, 0.55); }
+  .field {
+    @apply min-h-[48px] w-full rounded-lg border border-line bg-charcoal px-4 text-white placeholder:text-muted/60 transition-colors duration-150;
+  }
+  .field:hover { border-color: rgba(168, 180, 194, 0.34); }
+  .field:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; border-radius: 8px; }
+  .prose-rule p { @apply max-w-[68ch] text-muted; }
+}
+
+/* Scroll-linked reveals. --p is the section's own progress (0 to 1), set from script. */
+.reveal {
+  --at: 0.1;
+  --in: clamp(0, (var(--p, 1) - var(--at)) * 9, 1);
+  opacity: var(--in);
+  transform: translateY(calc((1 - var(--in)) * 18px));
+  filter: blur(calc((1 - var(--in)) * 5px));
+}
+.hero-fade { opacity: clamp(0, 1 - var(--p, 0) * 2.6, 1); }
+.on-valley { text-shadow: 0 1px 22px rgba(4, 10, 18, 0.85), 0 0 2px rgba(4, 10, 18, 0.6); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { transform: none; filter: none; }
+  .btn-primary:hover { transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* A scene's content leaves as its section ends, so two scenes never overlap. */
+.scene-out { opacity: clamp(0, (1 - var(--p, 0)) * 7, 1); }
